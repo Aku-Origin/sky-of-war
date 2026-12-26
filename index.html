@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky of War, à télécharger pour Windows</title>
+<meta name="description" content="Deux équipes, une île, cinq zones à tenir. À pied en exosquelette, en avion, sur la route ou sur l'eau. Version d'essai pour PC Windows.">
+<meta name="theme-color" content="#6fa3cc">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sky of War">
+<meta property="og:description" content="Deux équipes, une île, cinq zones à tenir. Version d'essai pour PC Windows.">
+<meta property="og:image" content="https://aku-origin.github.io/sky-of-war/images/partage.jpg">
+<meta property="og:url" content="https://aku-origin.github.io/sky-of-war/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icone.png">
+<link rel="preload" as="image" href="images/ouverture.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="images/ouverture-haut.webp" media="(max-aspect-ratio: 1/1)">
+<style>
+:root {
+  --ciel: #6d9dbe;
+  --coque: #eef2f3;
+  --encre: #0e2a38;
+  --encre-douce: #3c5563;
+  --orange: #ff7a1f;
+  --bleu: #1f6fc4;
+  --trait: #c3d0d6;
+  --marge: clamp(20px, 6vw, 96px);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--coque); color: var(--encre);
+  font: 400 18px/1.55 Bahnschrift, "DIN Alternate", "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+h2 { font-size: clamp(32px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -.015em; }
+h3 { font-size: 21px; line-height: 1.25; }
+p { max-width: 62ch; text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+
+/* ouverture : l'image fait tout, le texte se pose dans le ciel */
+.ouverture { position: relative; min-height: min(100svh, 1100px); display: grid; align-content: start; overflow: hidden; background: var(--ciel); }
+.ouverture picture, .ouverture picture img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ouverture picture img { object-fit: cover; object-position: 72% 100%; }
+.ouverture .texte { position: relative; padding: clamp(24px, 5svh, 72px) var(--marge) 0; }
+.ouverture h1 { font-size: clamp(60px, min(11.5vw, 19svh), 190px); line-height: .88; letter-spacing: -.035em; font-weight: 700; margin-left: -.04em; }
+.ouverture .texte > p { font-size: clamp(18px, 1.7vw, 24px); line-height: 1.4; margin-top: 20px; max-width: 40ch; font-weight: 500; }
+
+.bouton {
+  display: inline-flex; align-items: center; gap: 18px; min-height: 70px; padding: 8px 28px 8px 22px;
+  background: var(--orange); color: var(--encre); font: inherit; font-size: 21px; font-weight: 600; text-decoration: none;
+  border: 0; border-radius: 4px; cursor: pointer; transition: background .15s;
+}
+.bouton:hover, .sans-windows .bouton:hover { background: #ff9143; }
+.bouton svg { flex: none; }
+.bouton:hover svg path { animation: descend .5s steps(3) both; }
+.bouton:hover svg path:nth-child(2) { animation-delay: .08s; }
+.bouton:hover svg path:nth-child(3) { animation-delay: .16s; }
+@keyframes descend { from { opacity: .15; } to { opacity: 1; } }
+.prendre { margin-top: 26px; display: grid; justify-items: start; gap: 10px; }
+.bouton span { display: grid; gap: 3px; line-height: 1.15; text-align: left; }
+.bouton small { font-size: 15px; font-weight: 500; }
+#mention:empty, .envoyer { display: none; }
+#mention { padding: 8px 12px; background: var(--coque); font-size: 16px; overflow-wrap: anywhere; }
+.sans-windows .envoyer { display: inline-flex; }
+.sans-windows .bouton:not(.envoyer) { background: var(--coque); }
+
+section { padding: clamp(64px, 9vw, 132px) var(--marge); }
+.chapeau { display: grid; gap: 18px 6vw; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: end; }
+
+/* l'île */
+.ile { padding: 0; background: #14313f; color: #fff; }
+.ile .chapeau { padding: clamp(56px, 8vw, 112px) var(--marge) clamp(28px, 4vw, 56px); }
+.carte { overflow: hidden; }
+.carte .vue { position: relative; }
+.carte img { width: 100%; }
+.lieu { position: absolute; width: 0; height: 0; font-weight: 600; font-size: 18px; line-height: 1; }
+.lieu::before { content: ""; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; transform: rotate(45deg); background: #fff; }
+.lieu::after { content: ""; position: absolute; left: -1px; width: 2px; background: #fff; }
+.lieu b { position: absolute; left: 0; transform: translateX(-50%); padding: 7px 10px; background: #fff; color: var(--encre); font-weight: 600; white-space: nowrap; }
+.haut::after { bottom: 0; height: 44px; } .haut b { bottom: 40px; }
+.bas::after { top: 0; height: 44px; } .bas b { top: 40px; }
+.base::before, .base::after { content: none; }
+.base b { transform: translate(-50%, -50%); top: 0; }
+.base.orange b { background: var(--orange); }
+.base.bleue b { transform: translate(-100%, -50%); background: var(--bleu); color: #fff; }
+
+/* captures : tailles inégales, l'action la plus parlante d'abord */
+.scenes { margin-top: clamp(32px, 5vw, 64px); display: grid; gap: clamp(28px, 3vw, 44px) clamp(16px, 2vw, 32px); grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.scenes img { width: 100%; object-fit: cover; }
+.scenes figcaption { margin-top: 12px; max-width: 46ch; }
+.scenes figcaption strong { display: block; font-size: 21px; font-weight: 600; }
+.s1 { grid-column: 1 / 9; } .s1 img { aspect-ratio: 16 / 9; }
+.s2 { grid-column: 9 / 13; } .s2 img { aspect-ratio: 8 / 9.2; }
+.s3 { grid-column: 1 / 6; } .s3 img { aspect-ratio: 4 / 3; object-position: 60% 50%; }
+.s4 { grid-column: 6 / 13; } .s4 img { aspect-ratio: 5.62 / 3; }
+
+/* l'avion vu de dessus */
+.avion { background: var(--ciel); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px 5vw; align-items: center; }
+.plan { position: relative; max-width: 900px; }
+.plan img { width: 100%; filter: drop-shadow(0 26px 22px rgb(14 42 56 / .34)); }
+.num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--encre); color: #fff; font-size: 18px; font-weight: 600; line-height: 1; }
+.plan .num { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px #fff; }
+.cle { list-style: none; margin-top: 30px; display: grid; gap: 18px; }
+.cle li { display: grid; grid-template-columns: 34px 1fr; gap: 16px; }
+.cle strong { font-weight: 600; font-size: 20px; }
+
+/* installer : une vraie suite d'étapes */
+.etapes { list-style: none; margin-top: clamp(32px, 4vw, 56px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 4vw; }
+.etapes li { border-top: 4px solid var(--encre); padding-top: 18px; }
+.etapes h3 { margin-bottom: 8px; }
+.note a { padding-block: 12px; }
+.commandes .note { margin-top: 20px; }
+.note { margin-top: 34px; font-size: 16px; color: var(--encre-douce); max-width: 72ch; }
+
+/* commandes */
+.commandes { background: #fff; }
+.choix { display: inline-flex; margin-top: 28px; border: 2px solid var(--encre); border-radius: 4px; }
+.choix label { position: relative; cursor: pointer; }
+.choix input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.choix span { display: block; padding: 11px 20px; font-weight: 600; }
+.choix input:checked + span { background: var(--encre); color: #fff; }
+.choix input:focus-visible + span { outline: 3px solid var(--encre); outline-offset: 5px; }
+.touches { margin-top: 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 4vw; }
+.touches h3 { padding-bottom: 10px; border-bottom: 2px solid var(--encre); }
+.touches dl > div { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--trait); font-size: 17px; line-height: 1.35; }
+.touches dd { font-weight: 600; }
+.commandes:has(#manette:checked) .clavier, .commandes:has(#clavier:checked) .manette { display: none; }
+
+.fin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 7vw; }
+.fin h2 { font-size: clamp(28px, 3.2vw, 42px); margin-bottom: 18px; }
+.fin p + p { margin-top: 14px; }
+.fin ul { padding-left: 1.1em; display: grid; gap: 8px; max-width: 58ch; }
+footer { padding: 34px var(--marge) 44px; border-top: 1px solid var(--trait); font-size: 16px; color: var(--encre-douce); }
+
+@media (max-width: 900px) {
+  .chapeau, .avion, .fin { grid-template-columns: minmax(0, 1fr); }
+  .etapes, .touches { grid-template-columns: minmax(0, 1fr); }
+  .etapes { gap: 28px; }
+}
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .ouverture picture img { object-position: 50% 100%; }
+  .ouverture .texte { padding-top: 26px; }
+  .ouverture .texte > p { margin-top: 14px; }
+  .carte .vue { width: 190%; margin-left: -43%; }
+  .lieu b { padding: 5px 7px; }
+  .haut::after, .bas::after { height: 26px; } .haut b { bottom: 24px; } .bas b { top: 24px; }
+  .scenes { display: block; }
+  .scenes figure + figure { margin-top: 34px; }
+  .scenes img { aspect-ratio: 4 / 3 !important; }
+  .num { width: 30px; height: 30px; font-size: 16px; }
+  .plan { margin-inline: -8px; }
+}
+@media (max-height: 700px) { .ouverture .texte > p { width: fit-content; padding: 6px 12px; margin-left: -12px; background: var(--coque); } }
+@media (max-width: 720px) { .lieu { font-size: 14px; } }
+@media (max-width: 400px) { .lieu { font-size: 13px; } .lieu b { padding: 4px 6px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bouton:hover svg path { animation: none; } }
+</style>
+</head>
+<body>
+
+<header class="ouverture">
+  <picture>
+    <source media="(max-aspect-ratio: 1/1)" srcset="images/ouverture-haut.webp">
+    <img src="images/ouverture.webp" alt="L'avion du jeu, blanc et orange, vire au-dessus de l'île avec un soldat sur chaque aile." fetchpriority="high">
+  </picture>
+  <div class="texte">
+    <h1>Sky of War</h1>
+    <p>Deux équipes, une île, cinq zones à tenir. À pied en exosquelette, en avion, sur la route ou sur l'eau.</p>
+    <div class="prendre">
+      <button class="bouton envoyer" type="button" id="envoyer"><span>Envoyer le lien à mon PC<small>Le jeu se joue sur un PC Windows</small></span></button>
+      <a class="bouton" href="https://github.com/Aku-Origin/sky-of-war/releases/latest/download/SkyOfWar-windows.zip">
+        <svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l9 8 9-8"/><path d="M2 11l9 8 9-8"/><path d="M2 20l9 8 9-8"/></svg>
+        <span>Télécharger pour Windows<small>Version d'essai 0.1.0, 350 Mo</small></span></a>
+      <p id="mention" role="status"></p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="ile">
+  <div class="chapeau">
+    <h2>Tenir l'île</h2>
+    <p>Chaque zone tenue rapporte des points à ton équipe, et la première à 600 gagne la manche. Des robots complètent les équipes : tu peux jouer seul, tout de suite.</p>
+  </div>
+  <div class="carte">
+    <div class="vue">
+      <img src="images/ile.webp" width="2200" height="954" loading="lazy" alt="L'île vue du ciel : le port et son arche de pierre, le village, le fort, le pont et la piste, entre les deux bases.">
+      <div class="lieu haut" style="left:40.7%;top:27.1%"><b>Piste</b></div>
+      <div class="lieu haut" style="left:48.3%;top:27.5%"><b>Fort</b></div>
+      <div class="lieu haut" style="left:56.4%;top:30.6%"><b>Port</b></div>
+      <div class="lieu bas" style="left:38.8%;top:32.5%"><b>Pont</b></div>
+      <div class="lieu bas" style="left:58.1%;top:36.8%"><b>Village</b></div>
+      <div class="lieu base bleue" style="left:36.4%;top:14.6%"><b>Base bleue</b></div>
+      <div class="lieu base orange" style="left:67.6%;top:73%"><b>Base orange</b></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="chapeau">
+    <h2>À pied, sur la route, sur l'eau</h2>
+    <p>Tous les engins de l'île se conduisent, même ceux de l'autre équipe quand ils sont vides. Change de place en route, descends quand tu veux. Toutes ces images sont prises dans le jeu.</p>
+  </div>
+  <div class="scenes">
+    <figure class="s1"><img src="images/mur.webp" loading="lazy" alt="Le soldat en exosquelette court le long d'un mur de béton."><figcaption><strong>L'exosquelette</strong>Courir sur un mur, sauter encore en l'air, glisser, se hisser sur un rebord.</figcaption></figure>
+    <figure class="s2"><img src="images/moto.webp" loading="lazy" alt="Une moto penchée dans un virage."><figcaption><strong>La moto et le tout-terrain</strong>À deux sur la moto, à quatre dans le tout-terrain, avec sa tourelle.</figcaption></figure>
+    <figure class="s3"><img src="images/tank.webp" loading="lazy" alt="Le tank blanc et orange dans la plaine."><figcaption><strong>Le tank</strong>Un pilote au canon, un second à la mitrailleuse.</figcaption></figure>
+    <figure class="s4"><img src="images/vedette.webp" loading="lazy" alt="Une vedette file vers le large, face au soleil."><figcaption><strong>La vedette et le zodiac</strong>Pour arriver au port par la mer, sous l'arche.</figcaption></figure>
+  </div>
+</section>
+
+<section class="avion">
+  <div class="plan">
+    <img src="images/avion.webp" width="1400" height="1244" loading="lazy" alt="L'avion vu de dessus : deux places sous la verrière, une sur chaque aile.">
+    <span class="num" aria-hidden="true" style="left:50%;top:31%">1</span>
+    <span class="num" aria-hidden="true" style="left:50%;top:55.5%">2</span>
+    <span class="num" aria-hidden="true" style="left:27.5%;top:51%">3</span><span class="num" aria-hidden="true" style="left:72.5%;top:51%">3</span>
+    <span class="num" aria-hidden="true" style="left:66.4%;top:38.5%">4</span>
+    <span class="num" aria-hidden="true" style="left:13.7%;top:46%">5</span><span class="num" aria-hidden="true" style="left:86.3%;top:46%">5</span>
+  </div>
+  <div>
+    <h2>Un avion pour quatre</h2>
+    <ol class="cle">
+      <li><span class="num">1</span><p><strong>Le pilote.</strong> Freiner et accélérer en même temps lance une dérive. Accélérer deux fois donne un coup de boost.</p></li>
+      <li><span class="num">2</span><p><strong>La place arrière,</strong> sous la verrière, avec un fusil.</p></li>
+      <li><span class="num">3</span><p><strong>Une place sur chaque aile,</strong> dehors, fusil en main aussi.</p></li>
+      <li><span class="num">4</span><p><strong>Trois armes au choix,</strong> à régler au sol : missile, roquettes ou canon. La mitrailleuse est toujours là.</p></li>
+      <li><span class="num">5</span><p><strong>Des réacteurs qui pivotent,</strong> pour voler ou rester sur place.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="installer">
+  <h2>Installer le jeu</h2>
+  <ol class="etapes">
+    <li><h3>1. Télécharge et extrais</h3><p><a href="https://github.com/Aku-Origin/sky-of-war/releases/latest/download/SkyOfWar-windows.zip">Télécharge le jeu</a>, puis ouvre ton dossier Téléchargements. Clic droit sur « SkyOfWar-windows », puis « Extraire tout ». Il n'y a rien d'autre à installer.</p></li>
+    <li><h3>2. Ouvre SkyOfWar</h3><p>Dans le dossier SkyOfWar, double-clique sur l'avion. Windows peut afficher « Windows a protégé votre ordinateur », parce que le jeu est neuf et n'a pas de signature payante. Clique sur « Informations complémentaires », puis « Exécuter quand même ».</p></li>
+    <li><h3>3. Joue</h3><p>« Jouer avec des robots » lance une partie. Le chargement prend une vingtaine de secondes. Échap ouvre les réglages et permet de quitter, F11 passe en fenêtre.</p></li>
+  </ol>
+  <p class="note">Ne passe cet avertissement que pour un fichier pris ici. Pour les curieux, l'empreinte du fichier (un code qui prouve que personne ne l'a modifié) est dans les <a href="https://github.com/Aku-Origin/sky-of-war/releases/latest">notes de la version</a>.</p>
+</section>
+
+<section class="commandes">
+  <h2>Les commandes</h2>
+  <div class="choix" role="radiogroup" aria-label="Afficher les commandes pour">
+    <label><input type="radio" name="avec" id="clavier" checked><span>Clavier et souris</span></label>
+    <label><input type="radio" name="avec" id="manette"><span>Manette PlayStation</span></label>
+  </div>
+  <p class="note manette">Avec une manette Xbox : croix = A, rond = B, carré = X, triangle = Y. R1 et L1 = RB et LB, R2 et L2 = les gâchettes.</p>
+  <div class="touches">
+    <div><h3>À pied</h3><dl>
+      <div><dt>Avancer, regarder</dt><dd class="clavier">Z Q S D, souris</dd><dd class="manette">les deux sticks</dd></div>
+      <div><dt>Tirer, viser</dt><dd class="clavier">clic gauche, clic droit</dd><dd class="manette">R2, L2</dd></div>
+      <div><dt>Sauter, puis encore en l'air</dt><dd class="clavier">Espace</dd><dd class="manette">croix</dd></div>
+      <div><dt>S'accroupir, glisser</dt><dd class="clavier">C ou Ctrl</dd><dd class="manette">rond</dd></div>
+      <div><dt>Recharger</dt><dd class="clavier">R</dd><dd class="manette">carré</dd></div>
+      <div><dt>Monter, descendre</dt><dd class="clavier">E</dd><dd class="manette">triangle</dd></div>
+    </dl></div>
+    <div><h3>En avion</h3><dl>
+      <div><dt>Décoller, puis vol ou sur place</dt><dd class="clavier">Espace</dd><dd class="manette">croix</dd></div>
+      <div><dt>En vol : accélérer, freiner</dt><dd class="clavier">Z, S</dd><dd class="manette">R2, L2</dd></div>
+      <div><dt>Sur place : monter, descendre</dt><dd class="clavier">Maj, C</dd><dd class="manette">R2, L2</dd></div>
+      <div><dt>Sur place : avancer, reculer</dt><dd class="clavier">Z, S</dd><dd class="manette">stick gauche</dd></div>
+      <div><dt>Dérive</dt><dd class="clavier">Z et S ensemble</dd><dd class="manette">R2 et L2 ensemble</dd></div>
+      <div><dt>Boost</dt><dd class="clavier">deux appuis sur Z</dd><dd class="manette">deux appuis sur R2</dd></div>
+      <div><dt>Diriger</dt><dd class="clavier">souris, Q et D</dd><dd class="manette">les deux sticks</dd></div>
+      <div><dt>Mitrailleuse, arme choisie</dt><dd class="clavier">clic gauche, clic droit</dd><dd class="manette">R1, L1</dd></div>
+      <div><dt>Arme suivante</dt><dd class="clavier">R ou la molette</dd><dd class="manette">carré</dd></div>
+      <div><dt>Changer les armes, à pied devant l'avion</dt><dd class="clavier">1, 2, 3</dd><dd class="manette">croix de direction</dd></div>
+    </dl></div>
+    <div><h3>En véhicule et en bateau</h3><dl>
+      <div><dt>Avancer, freiner</dt><dd class="clavier">Z, S</dd><dd class="manette">R2, L2</dd></div>
+      <div><dt>Frein à main</dt><dd class="clavier">Espace</dd><dd class="manette">croix</dd></div>
+      <div><dt>Changer de place</dt><dd class="clavier">F</dd><dd class="manette">rond</dd></div>
+      <div><dt>Canon du tank</dt><dd class="clavier">clic gauche</dd><dd class="manette">R1</dd></div>
+      <div><dt>Tirer comme passager</dt><dd class="clavier">clic gauche</dd><dd class="manette">R2</dd></div>
+    </dl></div>
+  </div>
+</section>
+
+<section class="fin">
+  <div>
+    <h2>Jouer à plusieurs</h2>
+    <p>Dans la même maison, une personne choisit « Héberger pour des amis », et les autres tapent l'adresse de son PC. Le fichier LISEZ-MOI explique où la trouver.</p>
+    <p>Un serveur ouvert à tous, pour jouer par internet, est la prochaine étape. Il n'existe pas encore.</p>
+  </div>
+  <div>
+    <h2>Ce qui manque encore</h2>
+    <ul>
+      <li>Le jeu n'a aucun son.</li>
+      <li>La manette n'a pas encore été essayée en vrai, et le jeu entre deux PC non plus.</li>
+      <li>Il a été essayé sur un seul PC, avec une carte graphique RTX 4060. Sur un PC plus modeste, la fluidité reste à découvrir, et il n'y a pas encore de réglage pour alléger l'image.</li>
+      <li>Il faut Windows en 64 bits et environ 1 Go de libre.</li>
+      <li>Les règles et les réglages vont encore changer.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><p>Fait avec Godot Engine. Les licences des logiciels utilisés sont dans le dossier du jeu.</p></footer>
+
+<script>
+// Sur un téléphone ou un autre système que Windows, l'action utile est d'envoyer le lien à son PC.
+if (!/Windows NT/.test(navigator.userAgent)) {
+  document.documentElement.classList.add('sans-windows');
+  const mention = document.getElementById('mention'), envoyer = document.getElementById('envoyer');
+  envoyer.addEventListener('click', async () => {
+    const url = location.origin + location.pathname;
+    try {
+      if (navigator.share) await navigator.share({ title: 'Sky of War', url });
+      else { await navigator.clipboard.writeText(url); mention.textContent = 'Lien copié : colle-le dans un message à toi-même.'; }
+    } catch (e) {
+      if (e.name !== 'AbortError') mention.textContent = 'Ouvre cette adresse sur ton PC : ' + url;
+    }
+  });
+}
+</script>
+</body>
+</html>
