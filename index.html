@@ -94,6 +94,7 @@ section { padding: clamp(64px, 9vw, 132px) var(--marge); }
 .scenes img { width: 100%; object-fit: cover; }
 .scenes figcaption { margin-top: 12px; max-width: 46ch; }
 .scenes figcaption strong { display: block; font-size: 21px; font-weight: 600; }
+.c1 { grid-column: 1 / 7; } .c2 { grid-column: 7 / 13; } .camps img { aspect-ratio: 4 / 3; }
 .s1 { grid-column: 1 / 9; } .s1 img { aspect-ratio: 16 / 9; }
 .s2 { grid-column: 9 / 13; } .s2 img { aspect-ratio: 8 / 9.2; }
 .s3 { grid-column: 1 / 6; } .s3 img { aspect-ratio: 4 / 3; object-position: 60% 50%; }
@@ -129,6 +130,7 @@ section { padding: clamp(64px, 9vw, 132px) var(--marge); }
 .touches h3 { padding-bottom: 10px; border-bottom: 2px solid var(--encre); }
 .touches dl > div { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--trait); font-size: 17px; line-height: 1.35; }
 .touches dd { font-weight: 600; }
+.touches .nuit { margin-top: 34px; }
 .commandes:has(#manette:checked) .clavier, .commandes:has(#clavier:checked) .manette { display: none; }
 
 .fin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 7vw; }
@@ -176,7 +178,7 @@ footer { padding: 34px var(--marge) 44px; border-top: 1px solid var(--trait); fo
       <button class="bouton envoyer" type="button" id="envoyer"><span>Envoyer le lien à mon PC<small>Le jeu se joue sur un PC Windows</small></span></button>
       <a class="bouton" href="https://github.com/Aku-Origin/sky-of-war/releases/latest/download/SkyOfWar-windows.zip">
         <svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 2l9 8 9-8"/><path d="M2 11l9 8 9-8"/><path d="M2 20l9 8 9-8"/></svg>
-        <span>Télécharger pour Windows<small>Version d'essai 0.3.0, 355 Mo</small></span></a>
+        <span>Télécharger pour Windows<small>Version d'essai 0.3.5, 410 Mo</small></span></a>
       <p id="mention" role="status"></p>
     </div>
   </div>
@@ -199,6 +201,24 @@ footer { padding: 34px var(--marge) 44px; border-top: 1px solid var(--trait); fo
       <div class="lieu base bleue" style="left:36.4%;top:14.6%"><b>Base bleue</b></div>
       <div class="lieu base orange" style="left:67.6%;top:73%"><b>Base orange</b></div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="chapeau">
+    <h2>Deux camps</h2>
+    <p>Les orange sont en clair et en vert forêt, avec des avions à deux réacteurs. Les bleus sont en gris, et leur avion vole dans un grand anneau qui bascule au décollage. Les armes, les armures et les avions ont les mêmes réglages des deux côtés.</p>
+  </div>
+  <div class="scenes camps">
+    <figure class="c1"><img src="images/camps.webp" loading="lazy" alt="Un soldat bleu en armure grise et un soldat orange en armure claire, chacun avec le fusil de son camp."><figcaption><strong>Deux armures, deux fusils</strong>La lampe et le laser se voient sur l'arme de celui qui s'en sert.</figcaption></figure>
+    <figure class="c2"><img src="images/avions.webp" loading="lazy" alt="L'avion bleu dans son grand anneau et l'avion orange à deux réacteurs volent côte à côte au-dessus du fort."><figcaption><strong>Deux avions</strong>Pilote, place arrière et une place sur chaque aile, pour les deux.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="chapeau">
+    <h2>Le jour, puis la nuit</h2>
+    <p>Une nuit sous la lune, la suivante sous les nuages, bien plus noire. Tu as une vision nocturne, des lampes blanches et rouges, un laser et quatre gadgets de lumière. La lampe blanche porte loin, mais elle te montre et elle éblouit une vision nocturne.</p>
   </div>
 </section>
 
@@ -269,6 +289,7 @@ footer { padding: 34px var(--marge) 44px; border-top: 1px solid var(--trait); fo
       <div><dt>Sur place : avancer, reculer</dt><dd class="clavier">Z, S</dd><dd class="manette">stick gauche</dd></div>
       <div><dt>Dérive</dt><dd class="clavier">Z et S ensemble</dd><dd class="manette">R2 et L2 ensemble</dd></div>
       <div><dt>Boost</dt><dd class="clavier">deux appuis sur Z</dd><dd class="manette">deux appuis sur R2</dd></div>
+      <div><dt>Gros frein</dt><dd class="clavier">deux appuis sur S</dd><dd class="manette">deux appuis sur L2</dd></div>
       <div><dt>Diriger</dt><dd class="clavier">souris, Q et D</dd><dd class="manette">les deux sticks</dd></div>
       <div><dt>Mitrailleuse, arme choisie</dt><dd class="clavier">clic gauche, clic droit</dd><dd class="manette">R1, L1</dd></div>
       <div><dt>Arme suivante</dt><dd class="clavier">R ou la molette</dd><dd class="manette">carré</dd></div>
@@ -280,6 +301,14 @@ footer { padding: 34px var(--marge) 44px; border-top: 1px solid var(--trait); fo
       <div><dt>Changer de place</dt><dd class="clavier">F</dd><dd class="manette">rond</dd></div>
       <div><dt>Canon du tank</dt><dd class="clavier">clic gauche</dd><dd class="manette">R1</dd></div>
       <div><dt>Tirer comme passager</dt><dd class="clavier">clic gauche</dd><dd class="manette">R2</dd></div>
+    </dl>
+    <h3 class="nuit">La nuit</h3><dl>
+      <div><dt>Vision nocturne</dt><dd class="clavier">V</dd><dd class="manette">stick gauche enfoncé</dd></div>
+      <div><dt>Lampe du canon</dt><dd class="clavier">L</dd><dd class="manette">croix de direction, haut</dd></div>
+      <div><dt>Lampe de l'exo</dt><dd class="clavier">B</dd><dd class="manette">croix de direction, droite</dd></div>
+      <div><dt>Laser</dt><dd class="clavier">T</dd><dd class="manette">croix de direction, gauche</dd></div>
+      <div><dt>Changer de gadget</dt><dd class="clavier">H</dd><dd class="manette">L1</dd></div>
+      <div><dt>Lancer le gadget</dt><dd class="clavier">G</dd><dd class="manette">R1</dd></div>
     </dl></div>
   </div>
 </section>
